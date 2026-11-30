@@ -11,42 +11,61 @@
   <meta property="og:type" content="website">
   <title>Subodh Barakoti | Software Engineer</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Mono:wght@400;700&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <style>
     /* =============================================
-       CUSTOM PROPERTIES — DARK (default)
+       TOKENS — palette taken from Kathmandu prayer flags.
+       Roles:  red   = links, interaction, focus, command names
+               blue  = structure: headings in output, companies, groups
+               green = technology / stack
+               gold  = dates and time
+       All text colors are AA (>= 4.5:1) on --bg, --surface and --tint.
        ============================================= */
     :root {
-      --bg-primary:    #080c18;
-      --bg-secondary:  #0f1526;
-      --bg-card:       #151d30;
-      --bg-card-hover: #1c2640;
-      --text-primary:  #eef2ff;
-      --text-secondary:#8892a4;
-      --accent:        #00d4ff;
-      --accent2:       #7c3aed;
-      --accent-glow:   rgba(0,212,255,0.25);
-      --accent2-glow:  rgba(124,58,237,0.25);
-      --border:        rgba(255,255,255,0.08);
-      --border-hover:  rgba(0,212,255,0.4);
+      /* dark (default) */
+      --bg:         #0C1424;
+      --surface:    #131E33;
+      --tint:       #101B30;
+      --text:       #E6ECF5;
+      --muted:      #9BA8BE;
+      --line:       #24324D;
 
-      --shadow:        rgba(0,0,0,0.5);
+      --red:        #FF8A9B;
+      --red-hover:  #FFA9B5;
+      --on-red:     #0C1424;
+      --red-soft:   #3A1D2A;
+      --blue:       #86B6FF;
+      --blue-soft:  #18284A;
+      --green:      #6BD5A0;
+      --green-soft: #143329;
+      --gold:       #F2C35B;
+      --gold-fill:  #F2C35B;
+
+      --font: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono: 'Ubuntu Mono', 'DejaVu Sans Mono', ui-monospace, Consolas, monospace;
     }
 
     [data-theme="light"] {
-      --bg-primary:    #f8faff;
-      --bg-secondary:  #f0f4ff;
-      --bg-card:       #ffffff;
-      --bg-card-hover: #f5f7ff;
-      --text-primary:  #111827;
-      --text-secondary:#6b7280;
-      --accent:        #4f46e5;
-      --accent2:       #7c3aed;
-      --accent-glow:   rgba(79,70,229,0.15);
-      --accent2-glow:  rgba(124,58,237,0.15);
-      --border:        rgba(0,0,0,0.08);
-      --border-hover:  rgba(79,70,229,0.4);
+      --bg:         #F6F7FA;
+      --surface:    #FFFFFF;
+      --tint:       #EAF0F9;
+      --text:       #142036;
+      --muted:      #4B566B;
+      --line:       #D5DDEA;
 
-      --shadow:        rgba(0,0,0,0.1);
+      --red:        #B3243B;
+      --red-hover:  #921B2F;
+      --on-red:     #FFFFFF;
+      --red-soft:   #FBE9EC;
+      --blue:       #1D56B0;
+      --blue-soft:  #E3ECFA;
+      --green:      #1A6B44;
+      --green-soft: #E2F2E9;
+      --gold:       #80540A;
+      --gold-fill:  #E9A93A;
     }
 
     /* =============================================
@@ -57,23 +76,25 @@
     html { scroll-behavior: smooth; font-size: 16px; }
 
     body {
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      transition: background 0.45s ease, color 0.45s ease;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s ease, color 0.3s ease;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    ::selection { background: var(--accent); color: var(--bg-primary); }
+    ::selection { background: var(--red); color: var(--on-red); }
 
-    a { text-decoration: none; }
+    a { color: var(--red); text-decoration: none; }
 
-    /* =============================================
-       SCROLLBAR
-       ============================================= */
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--bg-primary); }
-    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
 
     /* =============================================
        NAVIGATION
@@ -87,134 +108,70 @@
       justify-content: space-between;
       padding: 0 2.5rem;
       height: 64px;
-      background: rgba(8,12,24,0.75);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border);
-      transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.3s ease;
-    }
-
-    [data-theme="light"] #navbar {
-      background: rgba(248,250,255,0.85);
-    }
-
-    #navbar.scrolled {
-      box-shadow: 0 4px 30px var(--shadow);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      transition: background 0.3s ease, border-color 0.3s ease;
     }
 
     .nav-logo {
       font-size: 1.125rem;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: 0.06em;
-      position: relative;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: 0.02em;
     }
-    .nav-logo::after {
-      content: '';
-      position: absolute;
-      bottom: -2px; left: 0; right: 0;
-      height: 2px;
-      background: var(--accent);
-      border-radius: 2px;
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s ease;
-    }
-    .nav-logo:hover::after { transform: scaleX(1); }
+    .nav-logo:hover { color: var(--red); }
 
-    .nav-links {
-      display: flex;
-      gap: 0.25rem;
-      list-style: none;
-    }
+    .nav-links { display: flex; gap: 0.25rem; list-style: none; }
 
     .nav-links a {
       display: block;
-      padding: 0.4rem 0.8rem;
-      color: var(--text-secondary);
-      font-size: 0.8125rem;
+      padding: 0.4rem 0.75rem;
+      color: var(--muted);
+      font-size: 0.875rem;
       font-weight: 500;
-      letter-spacing: 0.04em;
       border-radius: 6px;
       transition: color 0.2s, background 0.2s;
     }
     .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent);
-      background: var(--accent-glow);
-    }
+    .nav-links a.active { color: var(--red); background: var(--red-soft); }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.875rem;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 0.875rem; }
 
     /* Theme Toggle */
     .theme-toggle {
       position: relative;
-      width: 54px; height: 28px;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
+      width: 48px; height: 26px;
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: 100px;
       cursor: pointer;
-      transition: border-color 0.3s;
       flex-shrink: 0;
     }
-    .theme-toggle:hover { border-color: var(--accent); }
-
-    .toggle-track {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 7px;
-      font-size: 11px;
-      user-select: none;
-      pointer-events: none;
-    }
-
+    .theme-toggle:hover { border-color: var(--red); }
     .toggle-thumb {
       position: absolute;
       top: 3px; left: 3px;
-      width: 22px; height: 22px;
+      width: 18px; height: 18px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-      box-shadow: 0 2px 8px var(--accent-glow);
+      background: var(--blue);
+      transition: transform 0.3s ease;
     }
-    [data-theme="light"] .toggle-thumb { transform: translateX(26px); }
+    [data-theme="light"] .toggle-thumb { transform: translateX(22px); background: var(--gold-fill); }
 
-    /* Download CV Button */
+    /* View CV Button */
     .btn-cv {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.45rem 1.1rem;
-      border: 1px solid var(--accent);
-      color: var(--accent);
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--red);
+      color: var(--red);
       border-radius: 7px;
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
+      transition: background 0.2s, color 0.2s;
     }
-    .btn-cv::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--accent);
-      transform: translateY(101%);
-      transition: transform 0.3s ease;
-      z-index: -1;
-    }
-    .btn-cv:hover { color: var(--bg-primary); }
-    .btn-cv:hover::before { transform: translateY(0); }
-    .btn-cv .cv-icon { transition: transform 0.3s ease; }
-    .btn-cv:hover .cv-icon { transform: translateY(3px); }
+    .btn-cv:hover { background: var(--red); color: var(--on-red); }
 
     /* Hamburger */
     .hamburger {
@@ -229,253 +186,304 @@
     .hamburger span {
       display: block;
       width: 20px; height: 2px;
-      background: var(--text-primary);
+      background: var(--text);
       border-radius: 2px;
-      transition: all 0.3s ease;
+      transition: transform 0.3s ease, opacity 0.3s ease;
     }
     .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
     .hamburger.open span:nth-child(2) { opacity: 0; }
     .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
 
     /* =============================================
-       MAIN LAYOUT
+       LAYOUT
        ============================================= */
-    main { margin-left: 0; padding-top: 64px; }
+    main { padding-top: 64px; }
 
-    section {
-      padding: 5.5rem 4.5rem;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
+    section { padding: 5.5rem 0; scroll-margin-top: 64px; }
+    section + section { border-top: 1px solid var(--line); }
+    section.tinted { background: var(--tint); }
 
-    /* =============================================
-       HERO BACKGROUND BLOBS
-       ============================================= */
-    .hero-blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.12;
-      pointer-events: none;
-      animation: blobFloat 8s ease-in-out infinite;
-    }
-    .hero-blob-1 {
-      width: 500px; height: 500px;
-      background: var(--accent);
-      top: -100px; left: -100px;
-      animation-delay: 0s;
-    }
-    .hero-blob-2 {
-      width: 350px; height: 350px;
-      background: var(--accent2);
-      top: 100px; right: 50px;
-      animation-delay: 3s;
-    }
-    @keyframes blobFloat {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50%       { transform: translate(20px, 30px) scale(1.05); }
-    }
-
-    /* =============================================
-       SECTION HEADER HELPERS
-       ============================================= */
-    .sec-eyebrow {
-      display: inline-block;
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.6rem;
-      padding: 0.2rem 0.7rem;
-      border: 1px solid var(--accent-glow);
-      border-radius: 100px;
-      background: var(--accent-glow);
-    }
+    .inner { max-width: 1120px; margin: 0 auto; padding: 0 4.5rem; }
 
     .sec-title {
-      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
       font-weight: 800;
       line-height: 1.15;
-      margin-bottom: 0.875rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 2.5rem;
     }
-    .sec-title span { color: var(--accent); }
 
-    .sec-rule {
-      width: 52px; height: 3px;
-      background: linear-gradient(to right, var(--accent), var(--accent2));
-      border-radius: 3px;
-      margin-bottom: 3rem;
-    }
+    .sec-lead { color: var(--muted); font-size: 1.0625rem; line-height: 1.7; max-width: 60ch; margin: -1.5rem 0 2rem; }
 
     /* =============================================
-       REVEAL ANIMATION (Intersection Observer)
+       HERO — one load sequence, nothing else moves
        ============================================= */
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .reveal-left {
-      opacity: 0;
-      transform: translateX(-35px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .reveal-left.visible {
-      opacity: 1;
-      transform: translateX(0);
-    }
+    #hero { padding: 6rem 0 4.5rem; }
 
-    /* =============================================
-       HERO SECTION
-       ============================================= */
-    #hero {
-      min-height: calc(100vh - 64px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-content { position: relative; z-index: 1; }
+    .hero-greeting,
+    .hero-name,
+    .hero-location,
+    .hero-tagline,
+    .hero-now,
+    .hero-cta,
+    .hero-hint { animation: fadeUp 0.6s ease both; }
+    .hero-name     { animation-delay: 0.08s; }
+    .hero-location { animation-delay: 0.2s; }
+    .hero-tagline  { animation-delay: 0.28s; }
+    .hero-now      { animation-delay: 0.36s; }
+    .hero-cta      { animation-delay: 0.44s; }
+    .hero-hint     { animation-delay: 0.52s; }
 
     .hero-greeting {
-      font-size: 0.875rem;
+      font-size: 1rem;
       font-weight: 500;
-      color: var(--text-secondary);
-      letter-spacing: 0.1em;
-      margin-bottom: 1.25rem;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.1s forwards;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
     }
 
     .hero-name {
-      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-size: clamp(3rem, 9vw, 6.5rem);
       font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.25rem;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.3s forwards;
-    }
-    .hero-name .grad {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-tagline {
-      font-size: clamp(1rem, 2vw, 1.2rem);
-      color: var(--text-secondary);
-      max-width: 580px;
-      line-height: 1.75;
-      margin-bottom: 2.75rem;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.5s forwards;
-    }
-
-    .hero-cta {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.7s forwards;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.8rem 1.8rem;
-      background: var(--accent);
-      color: var(--bg-primary);
-      border: none;
-      border-radius: 9px;
-      font-size: 0.9375rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-    .btn-primary::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: rgba(255,255,255,0.15);
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px var(--accent-glow); }
-    .btn-primary:hover::after { opacity: 1; }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.8rem 1.8rem;
-      background: transparent;
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-3px); }
-
-    .hero-scroll-hint {
-      position: absolute;
-      bottom: 2.5rem;
-      left: 0;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      font-size: 0.6875rem;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      opacity: 0;
-      animation: fadeUp 0.8s ease 1.1s forwards;
-    }
-    .scroll-line {
-      width: 36px; height: 1px;
-      background: var(--text-secondary);
-      animation: scrollLinePulse 2s ease-in-out infinite;
-    }
-    @keyframes scrollLinePulse {
-      0%, 100% { width: 36px; opacity: 0.5; }
-      50%       { width: 56px; opacity: 1; }
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.5rem;
     }
 
     .hero-location {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.875rem;
-      color: var(--text-secondary);
+      font-size: 0.9375rem;
+      color: var(--muted);
       margin-bottom: 1rem;
-      opacity: 0;
-      animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.0625rem, 2vw, 1.25rem);
+      color: var(--text);
+      max-width: 34em;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .hero-now {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 40em;
+      line-height: 1.6;
+      margin-bottom: 2.25rem;
+    }
+    .hero-now a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+    .hero-cta { display: flex; gap: 0.875rem; flex-wrap: wrap; margin-bottom: 1.75rem; }
+
+    .btn-primary,
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.6rem;
+      border-radius: 9px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .btn-primary { background: var(--red); color: var(--on-red); border: 1px solid var(--red); }
+    .btn-primary:hover { background: var(--red-hover); border-color: var(--red-hover); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    .btn-outline:hover { border-color: var(--red); color: var(--red); }
+
+    .hero-hint { font-size: 0.9375rem; color: var(--muted); }
+    .hero-hint kbd {
+      display: inline-block;
+      min-width: 1.6em;
+      padding: 0.05em 0.45em;
+      border: 1px solid var(--line);
+      border-bottom-width: 2px;
+      border-radius: 5px;
+      background: var(--surface);
+      color: var(--red);
+      font-family: var(--font);
+      font-weight: 700;
+      text-align: center;
+    }
+    .hint-touch { display: none; }
+    .hint-touch a { text-decoration: underline; text-underline-offset: 3px; }
+    @media (pointer: coarse) {
+      .hint-key { display: none; }
+      .hint-touch { display: inline; }
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(28px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: none; }
     }
 
     /* =============================================
-       ABOUT SECTION
+       TERMINAL
        ============================================= */
-    #about { border-top: 1px solid var(--border); }
+    /* Looks like a GNOME Terminal window, dark in both site themes.
+       Colors are the Tango/GNOME terminal palette; all >= 4.5:1 on --t-bg. */
+    .term {
+      --t-bg:     #1E1E1E;
+      --t-bar:    #2D2D2D;
+      --t-line:   #3A3A3A;
+      --t-fg:     #D3D7CF;
+      --t-dim:    #9A9996;
+      --t-green:  #8AE234;
+      --t-blue:   #729FCF;
+      --t-yellow: #FCE94F;
+      --t-cyan:   #34E2E2;
+      --t-red:    #F66151;
 
+      font-family: var(--mono);
+      font-size: 1rem;
+      line-height: 1.45;
+      color: var(--t-fg);
+      background: var(--t-bg);
+      border: 1px solid #000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .term ::selection { background: var(--t-fg); color: var(--t-bg); }
+
+    .term-head {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      height: 38px;
+      padding: 0 0.6rem;
+      background: var(--t-bar);
+      border-bottom: 1px solid #000;
+      font-family: var(--font);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--t-fg);
+    }
+    .term-title { grid-column: 2; }
+    .term-ctrls { justify-self: end; display: flex; gap: 0.5rem; }
+    .term-ctrls span {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: #3D3D3D;
+      display: grid;
+      place-items: center;
+    }
+
+    .term-body {
+      height: 400px;
+      overflow-y: auto;
+      padding: 0.6rem 0.75rem 0.75rem;
+      overscroll-behavior: contain;
+      cursor: text;
+      position: relative;
+    }
+    .term-out p { max-width: 80ch; }
+
+    .o-block { margin-bottom: 0.9rem; }
+    .o-echo { margin-bottom: 0.2rem; }
+    .o-h { color: var(--t-blue); font-weight: 700; }
+    .o-p { margin-bottom: 0.4rem; }
+    .o-dim { color: var(--t-dim); }
+
+    .ps-user { color: var(--t-green); font-weight: 700; }
+    .ps-path { color: var(--t-blue); font-weight: 700; }
+
+    .o-grid {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      column-gap: 2ch;
+      row-gap: 0.2rem;
+    }
+    .o-grid + .o-p, .o-p + .o-grid { margin-top: 0.4rem; }
+
+    .c-cmd  { color: var(--t-red); }
+    .c-date { color: var(--t-yellow); white-space: nowrap; }
+    .c-org  { color: var(--t-blue); }
+    .c-tech { color: var(--t-cyan); }
+    .c-now  { color: var(--t-green); margin-left: 1ch; }
+    .c-now::before { content: '['; } .c-now::after { content: ']'; }
+    .term-out a { color: var(--t-cyan); text-decoration: underline; text-underline-offset: 3px; }
+
+    .o-run {
+      font: inherit;
+      color: var(--t-green);
+      font-weight: 700;
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .o-run:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .term :focus-visible { outline: 2px solid var(--t-blue); outline-offset: 2px; border-radius: 2px; }
+
+    .typed::after { content: ''; display: inline-block; width: 0.6em; height: 1.1em; vertical-align: text-bottom; background: var(--t-fg); margin-left: 1px; }
+    .typed.done::after { content: none; }
+
+    .term-form { display: flex; align-items: baseline; }
+    .term-prompt { white-space: pre; }
+    .term-field { flex: 1; min-width: 0; }
+
+    #term-input {
+      width: 100%;
+      font: inherit;
+      color: var(--t-fg);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      caret-color: var(--t-fg);
+      caret-shape: block;
+    }
+    #term-input::placeholder { color: var(--t-dim); }
+    #term-input:focus, #term-input:focus-visible { outline: none; }
+
+    /* completion menu below the prompt, like bash/zsh */
+    .term-sugg { list-style: none; margin-top: 0.2rem; }
+    .term-sugg[hidden] { display: none; }
+    .term-sugg li {
+      display: grid;
+      grid-template-columns: 22ch 1fr;
+      gap: 2ch;
+      padding: 0 0.5ch;
+      cursor: pointer;
+      color: var(--t-green);
+      font-weight: 700;
+    }
+    .term-sugg li span { color: var(--t-dim); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .term-sugg li[aria-selected="true"],
+    .term-sugg li[aria-selected="true"] span { background: var(--t-fg); color: var(--t-bg); }
+
+    .term-chips {
+      display: none;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--t-bar);
+      border-top: 1px solid #000;
+    }
+    .term-chip {
+      font: inherit;
+      font-size: 0.9375rem;
+      color: var(--t-fg);
+      background: #3D3D3D;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 0.3rem 0.6rem;
+      min-height: 36px;
+      cursor: pointer;
+    }
+    .term-chip:hover { border-color: var(--t-dim); }
+
+    @media (max-width: 720px), (pointer: coarse) {
+      .term-chips { display: flex; }
+    }
+
+    /* =============================================
+       ABOUT
+       ============================================= */
     .about-grid {
       display: grid;
       grid-template-columns: 1.1fr 0.9fr;
@@ -484,415 +492,270 @@
     }
 
     .about-body p {
-      color: var(--text-secondary);
-      line-height: 1.85;
-      font-size: 0.975rem;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 1rem;
       margin-bottom: 1.25rem;
+      max-width: 62ch;
     }
+    .about-body strong { color: var(--text); font-weight: 600; }
 
-    .about-body strong { color: var(--text-primary); font-weight: 600; }
-
-    .about-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 
     .stat-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem 1.25rem;
-      transition: all 0.35s ease;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.4rem 1.25rem;
     }
-    .stat-card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-5px);
-      box-shadow: 0 12px 35px var(--shadow);
-      background: var(--bg-card-hover);
-    }
-
     .stat-num {
-      font-size: 2.25rem;
+      font-size: 2.5rem;
       font-weight: 900;
       line-height: 1;
-      color: var(--accent);
-      margin-bottom: 0.375rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
     }
-    .stat-label {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
+    .stat-label { font-size: 0.875rem; color: var(--muted); line-height: 1.4; }
 
     /* =============================================
-       SKILLS SECTION
+       SKILLS
        ============================================= */
-    #skills {
-      border-top: 1px solid var(--border);
-      background: var(--bg-secondary);
-      padding-top: 5.5rem;
-      padding-bottom: 5.5rem;
-      max-width: none;
-    }
-
-    #skills .inner { max-width: 1120px; margin: 0 auto; padding: 0 4.5rem; }
+    .skill-group + .skill-group { margin-top: 2.25rem; }
+    .skill-group h3 { font-size: 1rem; font-weight: 700; color: var(--blue); margin-bottom: 0.875rem; }
 
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-      gap: 0.875rem;
+      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+      gap: 0.75rem;
     }
 
     .skill-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.25rem 0.5rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.1rem 0.5rem 0.9rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.625rem;
-      transition: all 0.3s ease;
-      cursor: default;
+      gap: 0.6rem;
+      transition: border-color 0.2s;
     }
-    .skill-item:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-6px);
-      box-shadow: 0 14px 35px var(--shadow);
-      background: var(--bg-card-hover);
-    }
-    .skill-item:hover .s-icon { filter: drop-shadow(0 0 7px var(--accent)); }
-    .s-icon { width: 38px; height: 38px; transition: filter 0.3s; object-fit: contain; }
-    .s-name { font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); text-align: center; }
+    .skill-item:hover { border-color: var(--green); }
+    .s-icon { width: 36px; height: 36px; object-fit: contain; }
+    .s-name { font-size: 0.8125rem; font-weight: 600; color: var(--muted); text-align: center; }
 
     /* =============================================
-       EXPERIENCE SECTION
+       EXPERIENCE
        ============================================= */
-    #experience { border-top: 1px solid var(--border); }
-
     .timeline { position: relative; padding-left: 2rem; }
     .timeline::before {
       content: '';
       position: absolute;
       left: 0; top: 6px; bottom: 0;
       width: 2px;
-      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+      background: var(--line);
     }
 
-    .t-item {
-      position: relative;
-      padding-bottom: 3.5rem;
-    }
+    .t-item { position: relative; padding-bottom: 3.25rem; }
     .t-item:last-child { padding-bottom: 0; }
 
     .t-dot {
       position: absolute;
-      left: -2.4rem; top: 5px;
-      width: 13px; height: 13px;
-      background: var(--accent);
-      border: 2.5px solid var(--bg-primary);
+      left: calc(-2rem - 5px); top: 6px;
+      width: 12px; height: 12px;
+      background: var(--blue);
+      border: 2px solid var(--bg);
       border-radius: 50%;
-      box-shadow: 0 0 12px var(--accent-glow);
-      transition: background 0.3s;
     }
-    .t-item:hover .t-dot { background: var(--accent2); }
+    .t-item.is-current .t-dot { background: var(--red); }
 
-    .t-badge {
-      display: inline-block;
-      font-size: 0.6875rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-      padding: 0.15rem 0.6rem;
-      border-radius: 100px;
-      border: 1px solid var(--accent-glow);
-      background: var(--accent-glow);
-    }
-
+    .t-date { font-size: 0.9375rem; font-weight: 600; color: var(--gold); margin-bottom: 0.35rem; }
     .t-current {
       display: inline-block;
-      font-size: 0.6rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #10b981;
-      background: rgba(16,185,129,0.15);
-      border: 1px solid rgba(16,185,129,0.3);
-      padding: 0.15rem 0.55rem;
-      border-radius: 100px;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 0.1rem 0.5rem;
+      border-radius: 4px;
       margin-left: 0.5rem;
-      vertical-align: middle;
+      vertical-align: 1px;
     }
 
-    .t-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 0.2rem;
-    }
-
-    .t-company {
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--accent2);
-      margin-bottom: 1rem;
-    }
+    .t-title { font-size: 1.3rem; font-weight: 800; color: var(--text); margin-bottom: 0.15rem; }
+    .t-company { font-size: 1rem; font-weight: 600; color: var(--blue); margin-bottom: 0.9rem; }
 
     .t-desc {
-      font-size: 0.9375rem;
-      color: var(--text-secondary);
-      line-height: 1.8;
+      font-size: 0.9875rem;
+      color: var(--muted);
+      line-height: 1.75;
       margin-bottom: 1rem;
+      max-width: 70ch;
     }
 
     .tag-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-
     .tag {
-      padding: 0.2rem 0.65rem;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border);
-      border-radius: 100px;
-      font-size: 0.7375rem;
-      color: var(--text-secondary);
-      transition: all 0.2s ease;
+      padding: 0.2rem 0.6rem;
+      background: var(--green-soft);
+      border-radius: 5px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--green);
     }
-    .tag:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
 
     /* =============================================
-       PROJECTS SECTION
+       PROJECTS
        ============================================= */
-    #projects {
-      border-top: 1px solid var(--border);
-      background: var(--bg-secondary);
-      max-width: none;
-    }
-    #projects .inner { max-width: 1120px; margin: 0 auto; padding: 0 4.5rem; }
-
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
       gap: 1.25rem;
+      align-items: start;
     }
 
     .p-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      transition: all 0.35s ease;
-    }
-    .p-card:hover {
-      border-color: var(--border-hover);
-      box-shadow: 0 20px 55px var(--shadow);
-      transform: translateY(-6px);
-      background: var(--bg-card-hover);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.4rem 1.5rem 1.5rem;
+      transition: border-color 0.2s;
     }
 
-    .p-head {
-      padding: 1.5rem 1.5rem 0;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-    }
-
-    .p-emoji {
-      font-size: 2rem;
-      width: 52px; height: 52px;
-      background: var(--bg-secondary);
-      border-radius: 13px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .p-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.5rem; }
 
     .p-expand-btn {
+      flex-shrink: 0;
       width: 30px; height: 30px;
       background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--text-secondary);
+      color: var(--muted);
+      font: inherit;
       font-size: 1.1rem;
-      font-weight: 300;
       line-height: 1;
-      transition: all 0.3s ease;
+      transition: transform 0.25s ease, border-color 0.2s, color 0.2s;
     }
-    .p-expand-btn:hover { border-color: var(--accent); color: var(--accent); }
-    .p-expand-btn.open { transform: rotate(45deg); border-color: var(--accent); color: var(--accent); }
+    .p-expand-btn:hover,
+    .p-expand-btn.open { border-color: var(--red); color: var(--red); }
+    .p-expand-btn.open { transform: rotate(45deg); }
 
-    .p-body { padding: 1rem 1.5rem 1.5rem; }
+    .p-name { font-size: 1.125rem; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .p-short { font-size: 0.9375rem; color: var(--muted); line-height: 1.6; }
 
-    .p-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      margin-bottom: 0.4rem;
-    }
-    .p-short {
-      font-size: 0.8375rem;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    .p-details {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-height 0.45s ease, opacity 0.45s ease;
-    }
-    .p-details.open { max-height: 500px; opacity: 1; }
-
+    .p-details[hidden] { display: none; }
     .p-details-inner {
-      padding: 1rem 0 0.25rem;
-      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      border-top: 1px solid var(--line);
       margin-top: 1rem;
     }
     .p-details-inner p {
-      font-size: 0.8375rem;
-      color: var(--text-secondary);
-      line-height: 1.75;
+      font-size: 0.9375rem;
+      color: var(--muted);
+      line-height: 1.7;
       margin-bottom: 1rem;
     }
 
     /* =============================================
-       EDUCATION SECTION
+       EDUCATION
        ============================================= */
-    #education { border-top: 1px solid var(--border); }
-
     .edu-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 2rem 2.25rem;
-      display: flex;
-      gap: 1.75rem;
-      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1.75rem 2rem;
       max-width: 640px;
-      transition: all 0.35s ease;
     }
-    .edu-card:hover {
-      border-color: var(--border-hover);
-      transform: translateY(-5px);
-      box-shadow: 0 16px 45px var(--shadow);
-    }
-
-    .edu-icon {
-      font-size: 2rem;
-      width: 60px; height: 60px;
-      background: var(--bg-secondary);
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .edu-info h3 { font-size: 1.2rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.25rem; }
-    .edu-degree { color: var(--accent); font-weight: 600; font-size: 0.9375rem; margin-bottom: 0.3rem; }
-    .edu-period { color: var(--text-secondary); font-size: 0.8375rem; }
+    .edu-card h3 { font-size: 1.25rem; font-weight: 800; color: var(--text); margin-bottom: 0.25rem; }
+    .edu-degree { color: var(--blue); font-weight: 600; font-size: 1rem; margin-bottom: 0.35rem; }
+    .edu-period { color: var(--muted); font-size: 0.9375rem; }
+    .edu-period b { color: var(--gold); font-weight: 600; }
 
     /* =============================================
-       CONTACT SECTION
+       CONTACT
        ============================================= */
-    #contact { border-top: 1px solid var(--border); }
+    .contact-grid { display: grid; grid-template-columns: 1.2fr 1.4fr; gap: 4rem; }
 
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 4rem;
-    }
-
-    .contact-left h3 { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.875rem; }
-    .contact-left p { color: var(--text-secondary); line-height: 1.8; font-size: 0.9375rem; margin-bottom: 2rem; }
+    .contact-left h3 { font-size: 1.25rem; font-weight: 700; color: var(--text); margin-bottom: 0.875rem; }
+    .contact-left p { color: var(--muted); line-height: 1.75; font-size: 1rem; margin-bottom: 2rem; }
 
     .c-links { display: flex; flex-direction: column; gap: 0.75rem; }
 
     .c-link {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr;
       align-items: center;
-      gap: 1rem;
+      gap: 0.15rem;
       padding: 0.9rem 1.1rem;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      color: var(--text-primary);
-      font-size: 0.875rem;
-      transition: all 0.3s ease;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.9375rem;
+      overflow-wrap: anywhere;
+      transition: border-color 0.2s;
     }
-    .c-link:hover { border-color: var(--border-hover); transform: translateX(6px); }
-    .c-link .c-icon { font-size: 1.25rem; width: 34px; text-align: center; flex-shrink: 0; }
+    a.c-link:hover { border-color: var(--red); }
+    a.c-link .c-val { color: var(--red); }
+    .c-label { color: var(--muted); font-size: 0.8125rem; font-weight: 600; }
 
     .c-form { display: flex; flex-direction: column; gap: 1.125rem; }
 
     .f-group { display: flex; flex-direction: column; gap: 0.4rem; }
-    .f-group label { font-size: 0.8125rem; font-weight: 600; color: var(--text-secondary); }
+    .f-group label { font-size: 0.875rem; font-weight: 600; color: var(--muted); }
 
     .f-group input,
     .f-group textarea {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: 9px;
       padding: 0.8rem 1rem;
-      color: var(--text-primary);
-      font-size: 0.9375rem;
+      color: var(--text);
+      font-size: 1rem;
       font-family: inherit;
-      outline: none;
-      transition: all 0.3s ease;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
     .f-group input::placeholder,
-    .f-group textarea::placeholder { color: var(--text-secondary); opacity: 0.5; }
+    .f-group textarea::placeholder { color: var(--muted); }
     .f-group input:focus,
-    .f-group textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-      background: var(--bg-card-hover);
-    }
+    .f-group textarea:focus { outline: none; border-color: var(--red); box-shadow: 0 0 0 3px var(--red-soft); }
     .f-group textarea { resize: vertical; min-height: 120px; }
 
     .btn-send {
       align-self: flex-start;
       padding: 0.8rem 2rem;
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      color: #fff;
+      background: var(--red);
+      color: var(--on-red);
       border: none;
       border-radius: 9px;
+      font-family: inherit;
       font-size: 0.9375rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.3s ease;
+      transition: background 0.2s;
     }
-    .btn-send:hover { transform: translateY(-3px); box-shadow: 0 10px 30px var(--accent-glow); }
-    .btn-send.sent { background: #10b981; cursor: default; transform: none; }
+    .btn-send:hover { background: var(--red-hover); }
+    .btn-send.sent { background: var(--green); color: var(--bg); cursor: default; }
 
     /* =============================================
        FOOTER
        ============================================= */
     footer {
-      margin-left: 0;
       padding: 1.75rem 4.5rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
+      border-top: 1px solid var(--line);
     }
-    footer p { color: var(--text-secondary); font-size: 0.8125rem; }
-    footer span { color: var(--accent); font-weight: 600; }
+    footer p { color: var(--muted); font-size: 0.875rem; }
+    footer span { color: var(--text); font-weight: 600; }
 
     /* =============================================
        RESPONSIVE
        ============================================= */
     @media (max-width: 960px) {
-      section, #skills .inner, #projects .inner {
-        padding-left: 1.75rem;
-        padding-right: 1.75rem;
-      }
+      .inner { padding-left: 1.5rem; padding-right: 1.5rem; }
+      #navbar { padding: 0 1.25rem; }
 
       .about-grid   { grid-template-columns: 1fr; gap: 2.5rem; }
       .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -902,25 +765,34 @@
         position: absolute;
         top: 100%;
         left: 0; right: 0;
-        background: var(--bg-primary);
-        border-bottom: 1px solid var(--border);
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
         flex-direction: column;
         padding: 1rem 1.5rem;
         gap: 0.25rem;
-        backdrop-filter: blur(18px);
       }
       .nav-links.open { display: flex; }
       .hamburger { display: flex; }
     }
 
     @media (max-width: 600px) {
-      .hero-name { font-size: 2.6rem; }
+      section { padding: 4rem 0; }
+      #hero { padding: 3.5rem 0 3rem; }
+      .btn-cv { display: none; }
       .projects-grid { grid-template-columns: 1fr; }
       .skills-grid   { grid-template-columns: repeat(3, 1fr); }
-      .about-stats   { grid-template-columns: 1fr 1fr; }
-      footer { flex-direction: column; text-align: center; padding: 1.5rem; }
+      footer { text-align: center; padding: 1.5rem; }
       .hero-cta { flex-direction: column; }
       .btn-primary, .btn-outline { width: 100%; justify-content: center; }
+
+      .term-body { height: 360px; }
+      .o-grid { grid-template-columns: 1fr; row-gap: 0; }
+      .o-grid > :nth-child(2n) { margin-bottom: 0.5rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
@@ -931,6 +803,7 @@
   <a href="#hero" class="nav-logo">SB</a>
 
   <ul class="nav-links" id="nav-links">
+    <li><a href="#terminal">Terminal</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#experience">Experience</a></li>
@@ -940,28 +813,21 @@
   </ul>
 
   <div class="nav-actions">
-    <!-- Theme Toggle -->
-    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme" title="Toggle dark/light mode">
-      <div class="toggle-track">
-        <span>🌙</span>
-        <span>☀️</span>
-      </div>
-      <div class="toggle-thumb"></div>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme" title="Toggle dark/light mode">
+      <span class="toggle-thumb"></span>
     </button>
 
-    <!-- Download CV -->
-    <!-- Replace href with the actual CV PDF path once available -->
-    <a href="CV.pdf" class="btn-cv" download aria-label="Download CV">
-      <svg class="cv-icon" width="13" height="13" viewBox="0 0 24 24" fill="none"
+    <a href="CV.pdf" class="btn-cv" target="_blank" rel="noopener noreferrer" aria-label="View CV (opens in a new tab)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"
            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-        <polyline points="7 10 12 15 17 10"/>
-        <line x1="12" y1="15" x2="12" y2="3"/>
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/>
+        <line x1="10" y1="14" x2="21" y2="3"/>
       </svg>
-      Download CV
+      View CV
     </a>
 
-    <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+    <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -972,18 +838,11 @@
 
   <!-- ===== HERO ===== -->
   <section id="hero">
-    <!-- Ambient blobs -->
-    <div class="hero-blob hero-blob-1"></div>
-    <div class="hero-blob hero-blob-2"></div>
-
-    <div class="hero-content">
-      <p class="hero-greeting">👋 Hello, I'm</p>
-      <h1 class="hero-name">
-        Subodh<br>
-        <span class="grad">Barakoti</span>
-      </h1>
+    <div class="inner">
+      <p class="hero-greeting">Hello, I'm</p>
+      <h1 class="hero-name">Subodh<br>Barakoti</h1>
       <p class="hero-location">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"
              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1 1 18 0z"/>
           <circle cx="12" cy="10" r="3"/>
@@ -994,229 +853,153 @@
         Software Engineer specializing in scalable web applications and integrations.
         Building robust backends and seamless user experiences.
       </p>
+      <p class="hero-now" id="hero-now"></p>
       <div class="hero-cta">
-        <a href="CV.pdf" class="btn-primary" download>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+        <a href="CV.pdf" class="btn-primary" id="hero-cv" target="_blank" rel="noopener noreferrer" aria-label="View CV (opens in a new tab)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"
                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-            <polyline points="7 10 12 15 17 10"/>
-            <line x1="12" y1="15" x2="12" y2="3"/>
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
           </svg>
-          Download CV
+          View CV
         </a>
-        <a href="#contact" class="btn-outline">Contact Me &rarr;</a>
+        <a href="#contact" class="btn-outline">Contact Me</a>
       </div>
+      <p class="hero-hint">
+        <span class="hint-key">Type <kbd>/</kbd> to see commands in the terminal below.</span>
+        <span class="hint-touch"><a href="#terminal">Explore this page in the terminal below.</a></span>
+      </p>
     </div>
+  </section>
 
-    <div class="hero-scroll-hint">
-      <div class="scroll-line"></div>
-      <span>Scroll</span>
+  <!-- ===== TERMINAL ===== -->
+  <section id="terminal" class="tinted" aria-labelledby="terminal-title">
+    <div class="inner">
+      <h2 class="sec-title" id="terminal-title">Explore by command</h2>
+      <p class="sec-lead">Everything on this page, one command away. Press / anywhere to jump here, then start with /help.</p>
+
+      <div class="term" id="term">
+        <div class="term-head">
+          <span class="term-title">subodh@kathmandu: ~</span>
+          <span class="term-ctrls" aria-hidden="true">
+            <span><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 7h6" stroke="#D3D7CF" stroke-width="1.5"/></svg></span>
+            <span><svg width="10" height="10" viewBox="0 0 10 10"><rect x="2" y="2" width="6" height="6" fill="none" stroke="#D3D7CF" stroke-width="1.3"/></svg></span>
+            <span><svg width="10" height="10" viewBox="0 0 10 10"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5" stroke="#D3D7CF" stroke-width="1.5"/></svg></span>
+          </span>
+        </div>
+        <div class="term-body" id="term-body">
+          <div class="term-out" id="term-out" role="log" aria-live="polite" aria-label="Terminal output"></div>
+          <form class="term-form" id="term-form" autocomplete="off">
+            <label for="term-input" class="sr-only">Terminal command</label>
+            <span class="term-prompt" aria-hidden="true"><span class="ps-user">subodh@kathmandu</span>:<span class="ps-path">~</span>$ </span>
+            <div class="term-field">
+              <input id="term-input" type="text" role="combobox"
+                     aria-autocomplete="list" aria-expanded="false" aria-controls="term-sugg"
+                     autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+                     enterkeyhint="go" placeholder="Type / to see commands">
+            </div>
+          </form>
+          <ul id="term-sugg" class="term-sugg" role="listbox" aria-label="Command suggestions" hidden></ul>
+        </div>
+        <div class="term-chips" id="term-chips" aria-label="Commands"></div>
+      </div>
     </div>
   </section>
 
   <!-- ===== ABOUT ===== -->
   <section id="about">
-    <span class="sec-eyebrow reveal">About</span>
-    <h2 class="sec-title reveal">Who I <span>Am</span></h2>
-    <div class="sec-rule reveal"></div>
+    <div class="inner">
+      <h2 class="sec-title">Who I Am</h2>
 
-    <div class="about-grid">
-      <div class="about-body reveal">
-        <p>
-          Software Engineer with a focus on software development, specializing in effective
-          problem-solving. Skilled in <strong>JavaScript (JS, jQuery)</strong>,
-          <strong>.NET Core (Web API, MVC, and Blazor)</strong>, <strong>React</strong> and
-          <strong>Python (FastAPI)</strong>, applying these technologies to solve complex challenges.
-        </p>
-        <p>
-          Recognized for strong organizational skills, a personable nature, and the ability to build
-          lasting relationships with clients, colleagues, and external stakeholders.
-        </p>
-        <p>
-          Demonstrates excellent communication and interpersonal abilities, with a versatile approach
-          to adapting to different work environments.
-        </p>
-      </div>
-      <div class="about-stats reveal">
-        <div class="stat-card">
-          <div class="stat-num">2+</div>
-          <div class="stat-label">Years of professional experience</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">7</div>
-          <div class="stat-label">Projects shipped</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">15+</div>
-          <div class="stat-label">Technologies used</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num">3</div>
-          <div class="stat-label">Companies worked with</div>
+      <div class="about-grid">
+        <div class="about-body" id="about-body"></div>
+        <div class="about-stats">
+          <div class="stat-card">
+            <div class="stat-num">2+</div>
+            <div class="stat-label">Years of professional experience</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">7</div>
+            <div class="stat-label">Projects shipped</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Technologies used</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Companies worked with</div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===== SKILLS ===== -->
-  <section id="skills">
+  <section id="skills" class="tinted">
     <div class="inner">
-      <span class="sec-eyebrow reveal">Skills</span>
-      <h2 class="sec-title reveal">Tech <span>Stack</span></h2>
-      <div class="sec-rule reveal"></div>
-      <div class="skills-grid" id="skills-grid"></div>
+      <h2 class="sec-title">Tech Stack</h2>
+      <div id="skills-groups"></div>
     </div>
   </section>
 
   <!-- ===== EXPERIENCE ===== -->
   <section id="experience">
-    <span class="sec-eyebrow reveal">Experience</span>
-    <h2 class="sec-title reveal">Work <span>History</span></h2>
-    <div class="sec-rule reveal"></div>
-
-    <div class="timeline">
-
-      <div class="t-item reveal-left">
-        <div class="t-dot"></div>
-        <div class="t-badge">Oct 2025 – Present<span class="t-current">Current</span></div>
-        <div class="t-title">Software Engineer</div>
-        <div class="t-company">LMS Project &middot; India</div>
-        <p class="t-desc">
-          Working on the Learning Management System project, contributing to backend and frontend
-          development to deliver a scalable, multi-tenant e-learning platform.
-        </p>
-        <div class="tag-row">
-          <span class="tag">.NET Core</span>
-          <span class="tag">Angular</span>
-          <span class="tag">MS SQL</span>
-          <span class="tag">Dapper</span>
-        </div>
-      </div>
-
-      <div class="t-item reveal-left" style="transition-delay:0.15s">
-        <div class="t-dot"></div>
-        <div class="t-badge">Jan 2025 – Present</div>
-        <div class="t-title">Software Engineer</div>
-        <div class="t-company">Acme Software &middot; Ohio, US</div>
-        <p class="t-desc">
-          Worked on backend development using .NET Core, creating scalable and maintainable APIs while
-          implementing secure and efficient business logic. Utilized React with Redux for frontend
-          development and state management. Integrated MySQL and PostgreSQL as databases, employed Docker
-          for containerization, and integrated third-party services including Pinterest, WhatsApp,
-          Facebook, and payment gateways such as Stripe, Google Pay, and Apple Pay.
-        </p>
-        <div class="tag-row">
-          <span class="tag">.NET Core</span>
-          <span class="tag">React</span>
-          <span class="tag">Redux</span>
-          <span class="tag">MySQL</span>
-          <span class="tag">PostgreSQL</span>
-          <span class="tag">Python</span>
-          <span class="tag">Docker</span>
-          <span class="tag">Stripe</span>
-        </div>
-      </div>
-
-      <div class="t-item reveal-left" style="transition-delay:0.3s">
-        <div class="t-dot"></div>
-        <div class="t-badge">Jun 2023 – Dec 2024</div>
-        <div class="t-title">Software Developer</div>
-        <div class="t-company">Codeology Tech Pvt. Ltd. &middot; Kathmandu</div>
-        <p class="t-desc">
-          Worked with .NET Core to develop robust backend solutions for scalable and efficient
-          applications, collaborating with cross-functional teams. Gained hands-on experience with
-          SQL Server and PostgreSQL, applied MVC architecture, conducted peer code reviews, and worked
-          with frontend technologies including Angular, React, and Blazor. Used Docker for
-          containerization and Dapper with stored procedures for optimized data access.
-        </p>
-        <div class="tag-row">
-          <span class="tag">.NET Core</span>
-          <span class="tag">Angular</span>
-          <span class="tag">React</span>
-          <span class="tag">Blazor</span>
-          <span class="tag">SQL Server</span>
-          <span class="tag">PostgreSQL</span>
-          <span class="tag">Dapper</span>
-          <span class="tag">Docker</span>
-          <span class="tag">Git</span>
-        </div>
-      </div>
-
+    <div class="inner">
+      <h2 class="sec-title">Work History</h2>
+      <div class="timeline" id="timeline"></div>
     </div>
   </section>
 
   <!-- ===== PROJECTS ===== -->
-  <section id="projects">
+  <section id="projects" class="tinted">
     <div class="inner">
-      <span class="sec-eyebrow reveal">Projects</span>
-      <h2 class="sec-title reveal">What I've <span>Built</span></h2>
-      <div class="sec-rule reveal"></div>
+      <h2 class="sec-title">What I've Built</h2>
       <div class="projects-grid" id="projects-grid"></div>
     </div>
   </section>
 
   <!-- ===== EDUCATION ===== -->
   <section id="education">
-    <span class="sec-eyebrow reveal">Education</span>
-    <h2 class="sec-title reveal">Academic <span>Background</span></h2>
-    <div class="sec-rule reveal"></div>
-
-    <div class="edu-card reveal">
-      <div class="edu-icon">🎓</div>
-      <div class="edu-info">
-        <h3>Kathmandu Bernhardt College</h3>
-        <p class="edu-degree">BSc in Computer Science &amp; Information Technology</p>
-        <p class="edu-period">2018 – 2023 &middot; Kathmandu, Nepal</p>
-      </div>
+    <div class="inner">
+      <h2 class="sec-title">Academic Background</h2>
+      <div class="edu-card" id="edu-card"></div>
     </div>
   </section>
 
   <!-- ===== CONTACT ===== -->
   <section id="contact">
-    <span class="sec-eyebrow reveal">Contact</span>
-    <h2 class="sec-title reveal">Get In <span>Touch</span></h2>
-    <div class="sec-rule reveal"></div>
+    <div class="inner">
+      <h2 class="sec-title">Get In Touch</h2>
 
-    <div class="contact-grid">
-      <div class="contact-left reveal">
-        <h3>Let's work together</h3>
-        <p>
-          I'm open to new opportunities — whether you have a project idea, a job offer, or just want
-          to say hi. My inbox is always open!
-        </p>
-        <div class="c-links">
-          <a href="mailto:subodhbarakoti17@gmail.com" class="c-link">
-            <span class="c-icon">✉️</span>
-            subodhbarakoti17@gmail.com
-          </a>
-          <a href="https://www.linkedin.com/in/subodhbarakoti" target="_blank"
-             rel="noopener noreferrer" class="c-link">
-            <span class="c-icon">💼</span>
-            linkedin.com/in/subodhbarakoti
-          </a>
-          <div class="c-link" style="cursor:default;">
-            <span class="c-icon">📍</span>
-            Kathmandu, Nepal
+      <div class="contact-grid">
+        <div class="contact-left">
+          <h3>Let's work together</h3>
+          <p>
+            I'm open to new opportunities — whether you have a project idea, a job offer, or just want
+            to say hi. My inbox is always open!
+          </p>
+          <div class="c-links" id="c-links"></div>
+        </div>
+
+        <form class="c-form" id="contact-form" novalidate>
+          <div class="f-group">
+            <label for="cf-name">Name</label>
+            <input type="text" id="cf-name" name="name" placeholder="Your name" required>
           </div>
-        </div>
+          <div class="f-group">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div class="f-group">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message"
+                      placeholder="Tell me about your project or idea…" required></textarea>
+          </div>
+          <button type="submit" class="btn-send" id="send-btn">Send Message</button>
+        </form>
       </div>
-
-      <form class="c-form reveal" id="contact-form" novalidate>
-        <div class="f-group">
-          <label for="cf-name">Name</label>
-          <input type="text" id="cf-name" name="name" placeholder="Your name" required>
-        </div>
-        <div class="f-group">
-          <label for="cf-email">Email</label>
-          <input type="email" id="cf-email" name="email" placeholder="your@email.com" required>
-        </div>
-        <div class="f-group">
-          <label for="cf-message">Message</label>
-          <textarea id="cf-message" name="message"
-                    placeholder="Tell me about your project or idea…" required></textarea>
-        </div>
-        <button type="submit" class="btn-send" id="send-btn">Send Message &rarr;</button>
-      </form>
     </div>
   </section>
 
@@ -1230,75 +1013,106 @@
 <!-- ====================== SCRIPTS ====================== -->
 <script>
 /* -------------------------------------------------------
-   DATA
+   DATA — single source of truth for the page AND the terminal
 ------------------------------------------------------- */
+const ABOUT = [
+  `Software Engineer with a focus on software development, specializing in effective
+   problem-solving. Skilled in <strong>JavaScript (JS, jQuery)</strong>,
+   <strong>.NET Core (Web API, MVC, and Blazor)</strong>, <strong>React</strong> and
+   <strong>Python (FastAPI)</strong>, applying these technologies to solve complex challenges.`,
+  `Recognized for strong organizational skills, a personable nature, and the ability to build
+   lasting relationships with clients, colleagues, and external stakeholders.`,
+  `Demonstrates excellent communication and interpersonal abilities, with a versatile approach
+   to adapting to different work environments.`,
+];
+
+// Newest first.
+const WORK = [
+  {
+    title:'Software Engineer',
+    org:'Currency Chest Management System (CCMS)', place:'India',
+    start:'Oct 2025', end:'Present', current:true,
+    desc:'Migrating the Currency Chest Management System from ASP.NET Web Forms to .NET Core, with a new Angular frontend on top of the existing MS SQL database. Working directly with the client in regular meetings to clarify requirements and keep the migration on track.',
+    tags:['.NET Core','ASP.NET Web Forms','Angular','MS SQL'],
+  },
+  {
+    title:'Software Engineer',
+    org:'Acme Software', place:'Ohio, US',
+    start:'Jan 2025', end:'Oct 2025',
+    desc:'Worked on backend development using .NET Core, creating scalable and maintainable APIs while implementing secure and efficient business logic. Utilized React with Redux for frontend development and state management. Integrated MySQL and PostgreSQL as databases, employed Docker for containerization, and integrated third-party services including Pinterest, WhatsApp, Facebook, and payment gateways such as Stripe, Google Pay, and Apple Pay.',
+    tags:['.NET Core','React','Redux','MySQL','PostgreSQL','Python','Docker','Stripe'],
+  },
+  {
+    title:'Software Developer',
+    org:'Codeology Tech Pvt. Ltd.', place:'Kathmandu',
+    start:'Jun 2023', end:'Dec 2024',
+    desc:'Worked with .NET Core to develop robust backend solutions for scalable and efficient applications, collaborating with cross-functional teams. Gained hands-on experience with SQL Server and PostgreSQL, applied MVC architecture, conducted peer code reviews, and worked with frontend technologies including Angular, React, and Blazor. Used Docker for containerization and Dapper with stored procedures for optimized data access.',
+    tags:['.NET Core','Angular','React','Blazor','SQL Server','PostgreSQL','Dapper','Docker','Git'],
+  },
+];
+
+const DEVICON = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/';
+const SKILL_GROUPS = ['Languages','Backend','Frontend','Data','Tools'];
 const SKILLS = [
-  { name:'C#',                icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg' },
-  { name:'.NET Core',         icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg' },
-  { name:'Blazor',            icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/blazor/blazor-original.svg' },
-  { name:'Python',            icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' },
-  { name:'FastAPI',           icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg' },
-  { name:'JavaScript',        icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },
-  { name:'jQuery',            icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg' },
-  { name:'React',             icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg' },
-  { name:'Angular',           icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg' },
-  { name:'Bootstrap',         icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg' },
-  { name:'Tailwind',          icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg' },
-  { name:'Docker',            icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg' },
-  { name:'PostgreSQL',        icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg' },
-  { name:'MySQL',             icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg' },
-  { name:'SQL Server',        icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg' },
-  { name:'Entity Framework',  icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg' },
-  { name:'Git',               icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
-  { name:'HTML5',             icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
-  { name:'CSS',               icon:'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' },
+  { name:'C#',               group:'Languages', icon:'csharp/csharp-original.svg' },
+  { name:'Python',           group:'Languages', icon:'python/python-original.svg' },
+  { name:'JavaScript',       group:'Languages', icon:'javascript/javascript-original.svg' },
+  { name:'.NET Core',        group:'Backend',   icon:'dotnetcore/dotnetcore-original.svg' },
+  { name:'FastAPI',          group:'Backend',   icon:'fastapi/fastapi-original.svg' },
+  { name:'Blazor',           group:'Frontend',  icon:'blazor/blazor-original.svg' },
+  { name:'React',            group:'Frontend',  icon:'react/react-original.svg' },
+  { name:'Angular',          group:'Frontend',  icon:'angularjs/angularjs-original.svg' },
+  { name:'jQuery',           group:'Frontend',  icon:'jquery/jquery-original.svg' },
+  { name:'HTML5',            group:'Frontend',  icon:'html5/html5-original.svg' },
+  { name:'CSS',              group:'Frontend',  icon:'css3/css3-original.svg' },
+  { name:'Bootstrap',        group:'Frontend',  icon:'bootstrap/bootstrap-original.svg' },
+  { name:'Tailwind',         group:'Frontend',  icon:'tailwindcss/tailwindcss-original.svg' },
+  { name:'SQL Server',       group:'Data',      icon:'microsoftsqlserver/microsoftsqlserver-plain.svg' },
+  { name:'PostgreSQL',       group:'Data',      icon:'postgresql/postgresql-original.svg' },
+  { name:'MySQL',            group:'Data',      icon:'mysql/mysql-original.svg' },
+  { name:'Entity Framework', group:'Data',      icon:'dotnetcore/dotnetcore-original.svg' },
+  { name:'Docker',           group:'Tools',     icon:'docker/docker-original.svg' },
+  { name:'Git',              group:'Tools',     icon:'git/git-original.svg' },
 ];
 
 const PROJECTS = [
   {
-    emoji:'🏛️',
     name:'Inmate Tracking System',
     short:'Backend built with .NET Core Web API and admin portal with React + Redux, using MySQL and Docker.',
     detail:'Developed the backend using .NET Core Web API, focusing on scalable and maintainable architecture to manage inmate data efficiently. Implemented the admin portal using React with Redux for state management, enabling dynamic and real-time updates across the interface. Used MySQL as the primary database, handling schema design, optimized querying, and maintaining data integrity across multiple modules. Integrated Docker to containerize services, ensuring consistent environments across development, staging, and production.',
     tech:['.NET Core Web API','React','Redux','MySQL','Docker'],
   },
   {
-    emoji:'📱',
     name:'Social Media Manager',
     short:'Python-based backend with PostgreSQL, integrating Pinterest, WhatsApp, Facebook, Stripe, Google Pay, and Apple Pay.',
     detail:'Contributed to a Python-based backend application, working closely with the team to manage integrations, configurations, and deployments. Coordinated the Flutter frontend setup and successfully ran and integrated it within the larger ecosystem. Utilized PostgreSQL as the database to manage complex relational data structures, ensuring high performance and data consistency. Integrated multiple third-party services including Pinterest, WhatsApp, Facebook, and payment providers such as Stripe, Google Pay, and Apple Pay.',
     tech:['Python','PostgreSQL','Flutter','Stripe','Google Pay','Apple Pay'],
   },
   {
-    emoji:'📚',
     name:'LMS (Learning Management System)',
     short:'.NET Core Web API + Angular with microservice architecture, multi-tenancy, RazorPay, and MS SQL.',
     detail:'Developed applications using .NET Core (Web API) and Angular with MS SQL Server as the database for efficient data management and scalability. Worked on microservice architecture and implemented multi-tenancy for scalable, isolated, and efficient application management. Used Dapper with MS SQL and stored procedures for efficient data access and optimized database operations. Integrated email and SMS services to send notifications and messages to users efficiently.',
     tech:['.NET Core Web API','Angular','MS SQL','Microservices','Multi-tenancy','Dapper'],
   },
   {
-    emoji:'💕',
     name:'Dating App',
     short:'.NET Core Web API + React admin portal with Stripe integration, mobile API support, and Excel/PDF exports.',
     detail:'Developed applications using .NET Core (Web API) and React for the admin portal, leveraging MS SQL Server as the database. Integrated third-party payment solutions such as Stripe to enable secure and seamless payment processing. Developed and exposed APIs to support the mobile team, enabling seamless integration and data exchange. Designed and implemented reports for various modules with built-in functionality to export data to Excel and PDF formats. Utilized EF Core for efficient querying and Fluent Migrator to manage and automate database migrations.',
     tech:['.NET Core Web API','React','MS SQL','Stripe','EF Core','Fluent Migrator'],
   },
   {
-    emoji:'📊',
     name:'ActivityMIS',
     short:'.NET Core Web API + Blazor with microservices, Kobo Toolbox integration, encrypted columns, and Excel/PDF reports.',
     detail:'Developed applications using .NET Core (Web API and Blazor) with a microservices architecture, leveraging MS SQL Server as the database. Integrated third-party Kobo Toolbox for storing and retrieving on-field data. Encrypted database columns for hiding sensitive user information. Created reports for various modules in tabular and graphical form with functionality to export to Excel and PDF. Used EF Core for querying and Fluent Migrator for database migrations. Created functionality for importing Excel files and generating reports based on the collected data. Used Docker for containerization across development, testing, and production.',
     tech:['.NET Core Web API','Blazor','MS SQL','Microservices','Kobo Toolbox','EF Core','Docker'],
   },
   {
-    emoji:'👥',
     name:'HRMIS',
     short:'.NET Core WebAPI + MVC with MS SQL, AWS S3 file storage, encrypted sensitive data, and Excel/PDF reports.',
     detail:'Developed using .NET Core (WebAPI and MVC) with MS SQL as the database. Integrated APIs with AWS S3 for cloud-based image and file storage solutions. Encrypted database columns for sensitive information regarding employees, payroll, etc. Created reports for various modules with functionality to export those reports to Excel and PDF. Used stored procedures for querying and manipulating data in the database.',
     tech:['.NET Core','MVC','MS SQL','AWS S3','Stored Procedures'],
   },
   {
-    emoji:'💰',
     name:'Fintech Application',
     short:'.NET Core backend + React frontend with PostgreSQL, Dapper, and stored procedures for efficient data operations.',
     detail:'Worked with .NET Core for the backend and React for the frontend to develop scalable and efficient solutions. Implemented features based on client requirements and specifications. Developed and integrated APIs for seamless communication between services. Utilized PostgreSQL for reliable and high-performance data storage. Worked with Dapper and stored procedures (functions) for efficient data querying and manipulation.',
@@ -1306,60 +1120,101 @@ const PROJECTS = [
   },
 ];
 
-/* -------------------------------------------------------
-   RENDER SKILLS
-------------------------------------------------------- */
-const skillsGrid = document.getElementById('skills-grid');
-SKILLS.forEach((s, i) => {
-  const el = document.createElement('div');
-  el.className = 'skill-item reveal';
-  el.style.transitionDelay = `${i * 0.035}s`;
-  el.innerHTML = `
-    <img class="s-icon" src="${s.icon}" alt="${s.name}" loading="lazy"
-         onerror="this.style.opacity='0'">
-    <span class="s-name">${s.name}</span>
-  `;
-  skillsGrid.appendChild(el);
-});
+const EDUCATION = {
+  college:'Kathmandu Bernhardt College',
+  degree:'BSc in Computer Science & Information Technology',
+  years:'2018 – 2023',
+  place:'Kathmandu, Nepal',
+};
+
+const CONTACT = {
+  email:'subodhbarakoti17@gmail.com',
+  linkedin:'https://www.linkedin.com/in/subodhbarakoti',
+  linkedinLabel:'linkedin.com/in/subodhbarakoti',
+  location:'Kathmandu, Nepal',
+};
+
 
 /* -------------------------------------------------------
-   RENDER PROJECTS
+   HELPERS
 ------------------------------------------------------- */
-const projectsGrid = document.getElementById('projects-grid');
-PROJECTS.forEach((p, i) => {
-  const el = document.createElement('div');
-  el.className = 'p-card reveal';
-  el.style.transitionDelay = `${i * 0.07}s`;
-  el.innerHTML = `
-    <div class="p-head">
-      <div class="p-emoji">${p.emoji}</div>
-      <button class="p-expand-btn" data-idx="${i}" aria-label="Expand details">+</button>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dates = r => `${r.start} – ${r.end}`;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* -------------------------------------------------------
+   RENDER PAGE SECTIONS FROM DATA
+------------------------------------------------------- */
+const now = WORK.find(r => r.current);
+if (now) {
+  $('hero-now').innerHTML =
+    `Currently working on the <a href="#experience">${esc(now.org)}</a> project in ${esc(now.place)}.`;
+}
+
+$('about-body').innerHTML = ABOUT.map(p => `<p>${p}</p>`).join('');
+
+$('skills-groups').innerHTML = SKILL_GROUPS.map(g => `
+  <div class="skill-group">
+    <h3>${g}</h3>
+    <div class="skills-grid">
+      ${SKILLS.filter(s => s.group === g).map(s => `
+        <div class="skill-item">
+          <img class="s-icon" src="${DEVICON + s.icon}" alt="" loading="lazy" onerror="this.style.opacity='0'">
+          <span class="s-name">${esc(s.name)}</span>
+        </div>`).join('')}
     </div>
-    <div class="p-body">
-      <h3 class="p-name">${p.name}</h3>
-      <p class="p-short">${p.short}</p>
-      <div class="p-details" id="pd-${i}">
-        <div class="p-details-inner">
-          <p>${p.detail}</p>
-          <div class="tag-row">
-            ${p.tech.map(t => `<span class="tag">${t}</span>`).join('')}
-          </div>
-        </div>
+  </div>`).join('');
+
+$('timeline').innerHTML = WORK.map(r => `
+  <div class="t-item${r.current ? ' is-current' : ''}">
+    <div class="t-dot"></div>
+    <div class="t-date">${esc(dates(r))}${r.current ? '<span class="t-current">Current</span>' : ''}</div>
+    <h3 class="t-title">${esc(r.title)}</h3>
+    <div class="t-company">${esc(r.org)} &middot; ${esc(r.place)}</div>
+    <p class="t-desc">${esc(r.desc)}</p>
+    <div class="tag-row">${r.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+  </div>`).join('');
+
+$('projects-grid').innerHTML = PROJECTS.map((p, i) => `
+  <article class="p-card">
+    <div class="p-head">
+      <h3 class="p-name">${esc(p.name)}</h3>
+      <button class="p-expand-btn" aria-expanded="false" aria-controls="pd-${i}"
+              aria-label="Show details for ${esc(p.name)}">+</button>
+    </div>
+    <p class="p-short">${esc(p.short)}</p>
+    <div class="p-details" id="pd-${i}" hidden>
+      <div class="p-details-inner">
+        <p>${esc(p.detail)}</p>
+        <div class="tag-row">${p.tech.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       </div>
     </div>
-  `;
-  projectsGrid.appendChild(el);
-});
+  </article>`).join('');
 
-projectsGrid.addEventListener('click', e => {
+$('projects-grid').addEventListener('click', e => {
   const btn = e.target.closest('.p-expand-btn');
   if (!btn) return;
-  const idx  = btn.dataset.idx;
-  const det  = document.getElementById(`pd-${idx}`);
-  const open = det.classList.toggle('open');
+  const det  = $(btn.getAttribute('aria-controls'));
+  const open = det.hidden;
+  det.hidden = !open;
   btn.classList.toggle('open', open);
   btn.setAttribute('aria-expanded', open);
 });
+
+$('edu-card').innerHTML = `
+  <h3>${esc(EDUCATION.college)}</h3>
+  <p class="edu-degree">${esc(EDUCATION.degree)}</p>
+  <p class="edu-period"><b>${esc(EDUCATION.years)}</b> &middot; ${esc(EDUCATION.place)}</p>`;
+
+$('c-links').innerHTML = `
+  <a href="mailto:${esc(CONTACT.email)}" class="c-link">
+    <span class="c-label">Email</span><span class="c-val">${esc(CONTACT.email)}</span></a>
+  <a href="${esc(CONTACT.linkedin)}" target="_blank" rel="noopener noreferrer" class="c-link">
+    <span class="c-label">LinkedIn</span><span class="c-val">${esc(CONTACT.linkedinLabel)}</span></a>
+  <div class="c-link">
+    <span class="c-label">Location</span><span>${esc(CONTACT.location)}</span></div>`;
 
 /* -------------------------------------------------------
    THEME TOGGLE
@@ -1368,7 +1223,13 @@ const html = document.documentElement;
 
 function applyTheme(t) {
   html.setAttribute('data-theme', t);
+  $('theme-toggle').setAttribute('aria-label', `Switch to ${t === 'dark' ? 'light' : 'dark'} theme`);
   try { localStorage.setItem('sb-theme', t); } catch(e) {}
+}
+function toggleTheme() {
+  const t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(t);
+  return t;
 }
 
 (function(){
@@ -1377,15 +1238,294 @@ function applyTheme(t) {
   applyTheme(saved);
 })();
 
-document.getElementById('theme-toggle').addEventListener('click', () => {
-  applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+$('theme-toggle').addEventListener('click', toggleTheme);
+
+/* -------------------------------------------------------
+   TERMINAL
+------------------------------------------------------- */
+const tag = (cls, s) => `<span class="${cls}">${esc(s)}</span>`;
+const runBtn = (cmd, label = cmd) => `<button type="button" class="o-run" data-run="${esc(cmd)}">${esc(label)}</button>`;
+const techList = arr => arr.map(t => tag('c-tech', t)).join('<span class="o-dim">, </span>');
+
+function findProjects(q) {
+  q = q.trim().toLowerCase();
+  if (!q) return PROJECTS;
+  const exact = PROJECTS.filter(p => p.name.toLowerCase() === q);
+  return exact.length ? exact : PROJECTS.filter(p => p.name.toLowerCase().includes(q));
+}
+
+const COMMANDS = [
+  { name:'help', desc:'List all commands', run: () => `
+      <div class="o-grid">${COMMANDS.map(c => `
+        ${c.arg
+          ? `<button type="button" class="o-run" data-fill="/${c.name} ">/${c.name} ${esc(c.arg)}</button>`
+          : runBtn('/' + c.name)}
+        <span class="o-dim">${esc(c.desc)}</span>`).join('')}
+      </div>
+      <p class="o-p o-dim">Up and Down browse your history. Tab completes a suggestion.</p>` },
+
+  { name:'about', desc:'Who I am', run: () =>
+      ABOUT.map(p => `<p class="o-p">${p}</p>`).join('') },
+
+  { name:'experience', desc:'Work history, newest first', run: () => `
+      <div class="o-grid">${WORK.map(r => `
+        ${tag('c-date', dates(r))}
+        <div>
+          <div><b>${esc(r.title)}</b> at ${tag('c-org', r.org)}, ${esc(r.place)}${r.current ? '<span class="c-now">current</span>' : ''}</div>
+          <div>${techList(r.tags)}</div>
+        </div>`).join('')}
+      </div>` },
+
+  { name:'projects', desc:'Project names and one-line summaries', run: () => `
+      <div class="o-grid">${PROJECTS.map(p => `
+        ${runBtn('/project ' + p.name, p.name)}
+        <span class="o-dim">${esc(p.short)}</span>`).join('')}
+      </div>
+      <p class="o-p o-dim">Select a name, or type /project &lt;name&gt; for full details.</p>` },
+
+  { name:'project', arg:'<name>', desc:'Full details of one project', run: arg => {
+      if (!arg.trim()) return `<p class="o-p">Which project? Add a name, for example ${runBtn('/project hrmis')}.</p>` + COMMANDS.find(c => c.name === 'projects').run();
+      const hits = findProjects(arg);
+      if (!hits.length) return `<p class="o-p">No project matches "${esc(arg)}". Type ${runBtn('/projects')} to see them all.</p>`;
+      if (hits.length > 1) return `<p class="o-p">"${esc(arg)}" matches ${hits.length} projects:</p>
+        <div class="o-grid">${hits.map(p => `${runBtn('/project ' + p.name, p.name)}<span class="o-dim">${esc(p.short)}</span>`).join('')}</div>`;
+      const p = hits[0];
+      return `<div class="o-h">${esc(p.name)}</div>
+        <p class="o-p">${esc(p.short)}</p>
+        <p class="o-p o-dim">${esc(p.detail)}</p>
+        <div class="o-grid"><span class="o-dim">stack</span><div>${techList(p.tech)}</div></div>`;
+    } },
+
+  { name:'skills', desc:'Skills by group', run: () => `
+      <div class="o-grid">${SKILL_GROUPS.map(g => `
+        ${tag('c-org', g)}
+        <div>${techList(SKILLS.filter(s => s.group === g).map(s => s.name))}</div>`).join('')}
+      </div>` },
+
+  { name:'education', desc:'Degree, college and years', run: () => `
+      <div class="o-grid">
+        ${tag('c-date', EDUCATION.years)}
+        <div><b>${esc(EDUCATION.degree)}</b><br>${tag('c-org', EDUCATION.college)}, ${esc(EDUCATION.place)}</div>
+      </div>` },
+
+  { name:'contact', desc:'Email and LinkedIn', run: () => `
+      <div class="o-grid">
+        <span class="o-dim">email</span><a href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>
+        <span class="o-dim">linkedin</span><a href="${esc(CONTACT.linkedin)}" target="_blank" rel="noopener noreferrer">${esc(CONTACT.linkedinLabel)}</a>
+        <span class="o-dim">location</span><span>${esc(CONTACT.location)}</span>
+      </div>` },
+
+  { name:'cv', desc:'Open my CV (PDF) in a new tab', run: () => {
+      $('hero-cv').click();   // reuse the existing CV.pdf link
+      return `<p class="o-p">Opened CV.pdf in a new tab. If it was blocked, <a href="CV.pdf" target="_blank" rel="noopener noreferrer">open it here</a>.</p>`;
+    } },
+
+  { name:'theme', desc:'Switch between light and dark', run: () =>
+      `<p class="o-p">Switched to the ${toggleTheme()} theme.</p>` },
+
+  { name:'clear', desc:'Clear the terminal', run: () => { termOut.innerHTML = ''; return null; } },
+];
+
+function lev(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++)
+      d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+
+function closestCommand(name) {
+  const prefix = COMMANDS.find(c => c.name.startsWith(name));
+  if (prefix && name.length >= 2) return prefix.name;
+  let best = null, bestD = Infinity;
+  for (const c of COMMANDS) {
+    const d = lev(name, c.name);
+    if (d < bestD) { best = c.name; bestD = d; }
+  }
+  return bestD <= Math.max(2, Math.floor(best.length / 3)) ? best : null;
+}
+
+function parse(line) {
+  const m = line.trim().replace(/^\//, '').match(/^(\S*)\s*(.*)$/);
+  return { name: m[1].toLowerCase(), arg: m[2] };
+}
+
+function suggestionsFor(v) {
+  let m;
+  if ((m = v.match(/^\/project\s+(.*)$/i))) {
+    return findProjects(m[1]).map(p => ({ label: p.name, hint: '', value: '/project ' + p.name, runnable: true }));
+  }
+  if ((m = v.match(/^\/(\S*)$/))) {
+    const q = m[1].toLowerCase();
+    return COMMANDS
+      .filter(c => c.name.startsWith(q))
+      .sort((a, b) => (b.name === q) - (a.name === q))
+      .map(c => ({ label: '/' + c.name + (c.arg ? ' ' + c.arg : ''), hint: c.desc,
+                   value: '/' + c.name + (c.arg ? ' ' : ''), runnable: !c.arg }));
+  }
+  return [];
+}
+
+const termOut   = $('term-out');
+const termBody  = $('term-body');
+const toBottom  = () => { termBody.scrollTop = termBody.scrollHeight; };
+const termInput = $('term-input');
+const sugg      = $('term-sugg');
+const history   = [];
+let hIdx = 0, items = [], sel = 0;
+
+function print(echo, body) {
+  const block = document.createElement('div');
+  block.className = 'o-block';
+  block.innerHTML =
+    (echo ? `<div class="o-echo"><span aria-hidden="true"><span class="ps-user">subodh@kathmandu</span>:<span class="ps-path">~</span>$ </span>${esc(echo)}</div>` : '') +
+    (body || '');
+  termOut.appendChild(block);
+  toBottom();
+}
+
+function run(raw) {
+  const line = raw.trim();
+  if (!line) return;
+  if (history[history.length - 1] !== line) history.push(line);
+  hIdx = history.length;
+
+  const { name, arg } = parse(line);
+  const cmd = COMMANDS.find(c => c.name === name);
+  if (!cmd) {
+    const near = closestCommand(name);
+    return print(line, `<p class="o-p">bash: ${tag('c-cmd', '/' + name)}: command not found.` +
+      (near ? ` Did you mean ${runBtn('/' + near)}?` : '') +
+      ` Type ${runBtn('/help')} to see every command.</p>`);
+  }
+  if (cmd.name === 'clear') { cmd.run(); return; }
+  print(line, cmd.run(arg));
+}
+
+/* --- suggestion dropdown --- */
+function renderSugg() {
+  const open = items.length > 0;
+  sugg.hidden = !open;
+  termInput.setAttribute('aria-expanded', open);
+  if (!open) { termInput.removeAttribute('aria-activedescendant'); return; }
+  sugg.innerHTML = items.map((s, i) => `
+    <li role="option" id="sugg-${i}" data-i="${i}" aria-selected="${i === sel}">
+      ${esc(s.label)}${s.hint ? `<span>${esc(s.hint)}</span>` : ''}
+    </li>`).join('');
+  termInput.setAttribute('aria-activedescendant', 'sugg-' + sel);
+  toBottom();
+  const li = sugg.children[sel];
+  if (li.offsetTop < termBody.scrollTop) termBody.scrollTop = li.offsetTop - 8;
+}
+function updateSugg() { items = suggestionsFor(termInput.value); sel = 0; renderSugg(); }
+function closeSugg()  { items = []; renderSugg(); }
+
+function complete(i, andRun) {
+  const s = items[i];
+  termInput.value = s.value;
+  if (andRun && s.runnable) { closeSugg(); submit(); }
+  else updateSugg();
+  termInput.focus();
+}
+
+function submit() {
+  const v = termInput.value;
+  termInput.value = '';
+  closeSugg();
+  run(v);
+}
+
+termInput.addEventListener('input', updateSugg);
+
+termInput.addEventListener('keydown', e => {
+  if (items.length) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % items.length; renderSugg(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + items.length) % items.length; renderSugg(); }
+    else if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); complete(sel, false); }
+    else if (e.key === 'Enter') { e.preventDefault(); complete(sel, true); }
+    else if (e.key === 'Escape') { e.preventDefault(); closeSugg(); }
+    return;
+  }
+  if (e.key === 'ArrowUp' && history.length) {
+    e.preventDefault();
+    hIdx = Math.max(0, hIdx - 1);
+    termInput.value = history[hIdx];
+  } else if (e.key === 'ArrowDown' && history.length) {
+    e.preventDefault();
+    hIdx = Math.min(history.length, hIdx + 1);
+    termInput.value = history[hIdx] || '';
+  } else return;
+  const end = termInput.value.length;
+  termInput.setSelectionRange(end, end);
 });
+
+// mousedown keeps focus in the input; click works for mouse and touch
+sugg.addEventListener('mousedown', e => e.preventDefault());
+sugg.addEventListener('click', e => {
+  const li = e.target.closest('li');
+  if (li) complete(+li.dataset.i, true);
+});
+termInput.addEventListener('blur', () => setTimeout(() => {
+  if (document.activeElement !== termInput) closeSugg();
+}, 0));
+
+// clicking empty space in the window focuses the prompt, like a real terminal
+termBody.addEventListener('click', e => {
+  if (!e.target.closest('a, button, li') && !getSelection().toString()) termInput.focus();
+});
+
+$('term-form').addEventListener('submit', e => { e.preventDefault(); submit(); });
+
+// clickable commands inside output
+termOut.addEventListener('click', e => {
+  const b = e.target.closest('.o-run');
+  if (!b) return;
+  if (b.dataset.fill) { termInput.value = b.dataset.fill; termInput.focus(); updateSugg(); return; }
+  run(b.dataset.run);
+});
+
+// mobile chips
+$('term-chips').innerHTML = COMMANDS.filter(c => !c.arg)
+  .map(c => `<button type="button" class="term-chip" data-run="/${c.name}">/${c.name}</button>`).join('');
+$('term-chips').addEventListener('click', e => {
+  const b = e.target.closest('.term-chip');
+  if (b) run(b.dataset.run);
+});
+
+// "/" anywhere jumps to the terminal
+document.addEventListener('keydown', e => {
+  if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+  const t = e.target;
+  if (t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
+  e.preventDefault();
+  $('terminal').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  termInput.focus({ preventScroll: true });
+  termInput.value = '/';
+  updateSugg();
+});
+
+// welcome: the only animated text, ~1s, skipped for reduced motion
+(function welcome() {
+  const text = "Hi, I'm Subodh. Ask this terminal about my work.";
+  print(null, `
+    <p class="o-p"><span class="sr-only">${esc(text)}</span><span class="typed" aria-hidden="true"></span></p>
+    <p class="o-p o-dim">Type ${runBtn('/help')} for every command, or try ${runBtn('/experience')}, ${runBtn('/projects')} and ${runBtn('/contact')}.</p>`);
+  const el = termOut.querySelector('.typed');
+  if (reduceMotion) { el.textContent = text; el.classList.add('done'); return; }
+  let i = 0;
+  const tick = () => {
+    el.textContent = text.slice(0, ++i);
+    if (i < text.length) setTimeout(tick, 18); else el.classList.add('done');
+  };
+  tick();
+})();
 
 /* -------------------------------------------------------
    MOBILE HAMBURGER
 ------------------------------------------------------- */
-const hamburger = document.getElementById('hamburger');
-const navLinks  = document.getElementById('nav-links');
+const hamburger = $('hamburger');
+const navLinks  = $('nav-links');
 
 hamburger.addEventListener('click', () => {
   const isOpen = hamburger.classList.toggle('open');
@@ -1397,55 +1537,32 @@ navLinks.querySelectorAll('a').forEach(a =>
   a.addEventListener('click', () => {
     hamburger.classList.remove('open');
     navLinks.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', false);
   })
 );
-
-/* -------------------------------------------------------
-   INTERSECTION OBSERVER — REVEAL ANIMATIONS
-------------------------------------------------------- */
-const revealObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) e.target.classList.add('visible');
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-document.querySelectorAll('.reveal, .reveal-left').forEach(el => revealObs.observe(el));
 
 /* -------------------------------------------------------
    ACTIVE NAV LINK
 ------------------------------------------------------- */
 const navAnchors = document.querySelectorAll('.nav-links a');
-const sectionEls = document.querySelectorAll('section[id]');
-
 const sectionObs = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (!e.isIntersecting) return;
-    navAnchors.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`);
-    });
+    navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
   });
 }, { threshold: 0.4 });
-
-sectionEls.forEach(s => sectionObs.observe(s));
-
-/* -------------------------------------------------------
-   NAVBAR SCROLL SHADOW
-------------------------------------------------------- */
-window.addEventListener('scroll', () => {
-  document.getElementById('navbar')
-    .classList.toggle('scrolled', window.scrollY > 20);
-}, { passive: true });
+document.querySelectorAll('section[id]').forEach(s => sectionObs.observe(s));
 
 /* -------------------------------------------------------
    CONTACT FORM
 ------------------------------------------------------- */
-document.getElementById('contact-form').addEventListener('submit', function(e) {
+$('contact-form').addEventListener('submit', function(e) {
   e.preventDefault();
-  const btn = document.getElementById('send-btn');
-  btn.textContent = '✓ Message sent!';
+  const btn = $('send-btn');
+  btn.textContent = 'Message sent';
   btn.classList.add('sent');
   setTimeout(() => {
-    btn.textContent = 'Send Message →';
+    btn.textContent = 'Send Message';
     btn.classList.remove('sent');
     e.target.reset();
   }, 3500);
